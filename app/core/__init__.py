@@ -1,0 +1,1 @@
+"""Konfiguracja aplikacji para-weather."""

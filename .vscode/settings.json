@@ -1,0 +1,16 @@
+{
+    "python.analysis.typeCheckingMode": "strict",
+
+    "editor.formatOnSave": true,
+
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter"
+    },
+
+    "ruff.organizeImports": true,
+
+    "editor.codeActionsOnSave": {
+        "source.fixAll.ruff": "explicit",
+        "source.organizeImports": "explicit"
+    }
+}

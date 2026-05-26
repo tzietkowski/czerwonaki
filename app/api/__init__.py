@@ -1,0 +1,1 @@
+"""Pakiet API aplikacji."""
