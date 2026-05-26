@@ -1,0 +1,37 @@
+repos:
+  - repo: https://github.com/psf/black
+    rev: 26.5.1
+    hooks:
+      - id: black
+        language_version: python
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.14
+    hooks:
+      - id: ruff
+        entry: ruff check
+        language_version: python
+        args: ["--fix"]
+        additional_dependencies: ["ruff==0.15.14"]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.0.1
+    hooks:
+      - id: mypy
+        language_version: python
+        args: ["--strict"]
+        additional_dependencies:
+          - fastapi==0.136.3
+          - pydantic==2.13.4
+          - pydantic-settings==2.14.1
+          - httpx==0.28.1
+          - starlette==1.1.0
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: .venv/Scripts/python.exe -m pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
