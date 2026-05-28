@@ -1,0 +1,1 @@
+"""Providerzy API aplikacji."""

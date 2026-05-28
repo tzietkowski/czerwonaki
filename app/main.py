@@ -1,12 +1,24 @@
+"""Moduł punktu wejścia aplikacji FastAPI.
+
+Definiuje instancję `app` i rejestruje routery API.
+"""
+
 from fastapi import FastAPI
 
-from app.api.routes.weather import router
+from app.api.weather import router as weather_router
 
-app = FastAPI(title="ParaWeather")
-app.include_router(router)
+app = FastAPI()
 
 
-@app.get("/", tags=["health"])
-def health() -> dict[str, str]:
-    """Sprawdzanie stanu aplikacji."""
-    return {"status": "ok"}
+@app.get("/")
+async def root() -> dict[str, str]:
+    """Zwraca podstawową odpowiedź zdrowotną aplikacji.
+
+    Returns:
+        dict[str, str]: Słownik z kluczem `message` opisującym status aplikacji.
+    """
+
+    return {"message": "Czerwonaki API"}
+
+
+app.include_router(weather_router)

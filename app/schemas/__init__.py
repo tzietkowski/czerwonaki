@@ -1,1 +1,1 @@
-"""Modele danych Pydantic dla para-weather."""
+"""Schemas API aplikacji."""
